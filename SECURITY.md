@@ -74,3 +74,44 @@ is pending; this is not a clean-image or public-service security guarantee.
 Published v0.1.1 is unchanged. The refresh is included in
 [v0.1.2](CHANGELOG.md#012--2026-11-14); rebuild both services and train a fresh
 bundle in the updated backend image before serving.
+
+## Zlib container update — 10 December 2026 (unreleased)
+
+The Dockerfiles now pin official Python image index
+`sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7`.
+Verified Linux amd64 and arm64 layers contain zlib
+`1:1.3.dfsg+really1.3.1-1+deb13u1`, the fixed Debian version for
+[CVE-2026-27171](https://security-tracker.debian.org/tracker/CVE-2026-27171)
+and [CVE-2026-85091](https://security-tracker.debian.org/tracker/CVE-2026-85091).
+This replaces the affected package version; it does not establish that Metro
+exposed either vulnerable native call path. Published v0.2.0 retains its old base.
+
+Both inventories still contain 87 Debian binary packages. Seven versions change:
+base-files, libc-bin, libc6, libssl3t64, openssl, openssl-provider-legacy and
+zlib1g. Python 3.13.18, its source hash, pip 26.2.2 and all application dependency
+locks are unchanged. Rebuild both services and train a fresh trusted bundle in
+the updated backend image. Metadata inspection for two architectures is separate
+from runtime testing; the required container reproduction check must pass before
+this update is published.
+
+The 10 December exact-version query returns 104 Debian advisory records for the
+candidate, versus 121 for v0.2.0's base: 100 CVE records and four overlapping DSA
+records. These are source-package matches, not 104 independently confirmed
+application vulnerabilities. No matches were returned for the maintained PyPI
+pins, bundled pip or queried CPython source commit; that is not proof of absence.
+
+Known residuals include newer fixed Debian versions of glibc, OpenSSL and
+libzstd that are not installed in this candidate. Native and transitive
+reachability remains incompletely assessed. Some source-package mappings also
+need qualification: the OpenSSL CNA lists only 4.x affected ranges for
+[CVE-2026-121481](https://www.cve.org/CVERecord?id=CVE-2026-121481), while
+Debian/OSV match the installed 3.5 branch. Treat that disagreement as unresolved,
+not as a confirmed affected application or an installed fix.
+
+The earlier zlib mapping for CVE-2026-76844 was
+[withdrawn by OSV](https://api.osv.dev/v1/vulns/DEBIAN-CVE-2026-76844) on
+24 November and is absent from the current Debian tracker and exact-version
+query. Its CNA identifies webpack-dev-middleware. This corrects advisory
+attribution; it is not another zlib fix. Earlier dated observations above are
+retained as history. Support remains trusted local reproduction, with no
+vulnerability-free or public-deployment claim.

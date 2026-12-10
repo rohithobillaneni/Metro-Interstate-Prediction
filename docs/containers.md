@@ -83,7 +83,7 @@ The frontend includes its shared feature module and disables usage telemetry;
 CORS/XSRF protections remain enabled.
 
 The Dockerfiles pin the official Python3.13-slim multi-platform manifest digest.
-Dependency hashes pin packages separately. The current digest was resolved from
+Dependency hashes pin packages separately. The v0.1.2/v0.2.0 digest was resolved from
 the official `library/python` registry manifest and independently hashed on
 14 November2026. Its Linux amd64 and arm64 images contain Python3.13.18 and
 Debian13. The base refresh after v0.1.1 contains APT3.0.4, fixing
@@ -106,3 +106,11 @@ Dependency licence notices are retained in their installed distributions.
 The historical Cassandra ingestion/training paths and saved models remain
 outside this reproduction contract. No claim is made about deployment capacity,
 forecasting accuracy or browser visual coverage.
+
+## Unreleased zlib base refresh — 10 December 2026
+
+The current Dockerfiles pin the zlib-fixed base described in the
+[dated security note](../SECURITY.md#zlib-container-update--10-december-2026-unreleased).
+Published v0.2.0 still has the earlier base. Rebuild both services and train a
+fresh bundle in the updated backend image; do not reuse an untrusted or
+historical pickle. Other native-package findings remain under review.
