@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- Refresh both official Python container pins to an immutable image containing
+  Debian zlib `1:1.3.dfsg+really1.3.1-1+deb13u1`, fixing CVE-2026-27171 and
+  CVE-2026-85091. The image also updates base-files, glibc and OpenSSL; Python
+  stays at 3.13.18. Rebuild both services and train a fresh trusted bundle in
+  the updated backend image. Application code, dependency locks, benchmark
+  protocols and historical results are unchanged; 2018 remains unscored.
+  See [remaining findings](SECURITY.md#zlib-container-update--10-december-2026-unreleased).
+
 ## 0.2.0 — 2026-11-14
 
 - Add `python -m src.predict` for bounded offline JSON batches using the existing
