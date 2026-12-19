@@ -77,6 +77,9 @@ bundle in the updated backend image before serving.
 
 ## Zlib container update — 10 December 2026 (unreleased)
 
+Historical assessment of PR #20. The image was superseded before release;
+see the 19 December assessment below for the v0.2.1 pins.
+
 The Dockerfiles now pin official Python image index
 `sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7`.
 Verified Linux amd64 and arm64 layers contain zlib
@@ -115,3 +118,49 @@ query. Its CNA identifies webpack-dev-middleware. This corrects advisory
 attribution; it is not another zlib fix. Earlier dated observations above are
 retained as history. Support remains trusted local reproduction, with no
 vulnerability-free or public-deployment claim.
+
+## Container security refresh — 19 December 2026
+
+The v0.2.1 Dockerfiles pin official Python image index
+`sha256:8babce8949bb000dab731bfbba037feafc24364b72a509d4d7ef925dd4ac8fac`.
+Verified Linux amd64 and arm64 layer metadata retain zlib
+`1:1.3.dfsg+really1.3.1-1+deb13u1` ([DSA-6613-1](https://security-tracker.debian.org/tracker/DSA-6613-1)).
+Eight Debian binary packages change relative to the 10 December image:
+
+| Source | Installed binary version |
+| --- | --- |
+| glibc (`libc-bin`, `libc6`) | `2.41-12+deb13u6` |
+| openssl (`libssl3t64`, `openssl`, `openssl-provider-legacy`) | `3.5.10-1~deb13u1` |
+| libzstd (`libzstd1`) | `1.5.7+dfsg-1+deb13u1` |
+| shadow (`login.defs`, `passwd`) | `1:4.17.5-0+deb13u1` |
+
+Both inventories contain 87 Debian binary packages. Python 3.13.18, its source
+hash, bundled pip 26.2.2 and application dependency locks are unchanged.
+The 19 December exact-version query returns 90 Debian CVE source-package
+matches (89 tracker-open and one undetermined) and one CPython commit match.
+The previous image returns 114 Debian CVE records, five overlapping DSA records
+and the same CPython match. The new image removes 24 CVE matches and five
+associated DSA records, without introducing a new exact-query match. These
+counts are advisory source-package matches; application reachability is not
+exhaustively established. The previously documented OpenSSL CVE-2026-121481
+provider-range discrepancy persists. Metadata inspection for both architectures
+is distinct from runtime reproduction by the required Linux CI.
+
+The CPython match is [CVE-2026-124249](https://www.cve.org/CVERecord?id=CVE-2026-124249),
+which concerns cross-domain cookie deletion in a shared cookie jar. The
+frontend uses a configured trusted local backend and does not maintain a shared
+cross-origin cookie session. Other current upstream Python notices concern
+[CLI archive extraction](https://www.cve.org/CVERecord?id=CVE-2026-115791),
+[embedded NULs in getaddrinfo](https://www.cve.org/CVERecord?id=CVE-2026-116566),
+[cookie attributes](https://www.cve.org/CVERecord?id=CVE-2026-16052) and
+[certificate retrieval](https://www.cve.org/CVERecord?id=CVE-2026-19552).
+The maintained commands do not expose those operations to arbitrary remote
+callers. Affected runtime code remains installed; review upstream patch releases
+and use trusted local inputs and endpoints. The version query does not enumerate
+all upstream notices. Remaining Debian findings include Perl File::Path and
+SQLite FTS5 issues; the maintained API does not accept Perl module names, SQL
+statements or databases. Native and transitive exposure remains uncertain.
+
+Rebuild both containers and train a fresh trusted bundle within the updated
+backend before serving. v0.2.0 retains the older APT-fixed base. The supported
+scope remains trusted local reproduction.

@@ -107,10 +107,17 @@ The historical Cassandra ingestion/training paths and saved models remain
 outside this reproduction contract. No claim is made about deployment capacity,
 forecasting accuracy or browser visual coverage.
 
-## Unreleased zlib base refresh — 10 December 2026
+## Zlib base refresh — 10 December 2026 (historical)
 
-The current Dockerfiles pin the zlib-fixed base described in the
+PR #20 pinned the zlib-fixed base described in the
 [dated security note](../SECURITY.md#zlib-container-update--10-december-2026-unreleased).
 Published v0.2.0 still has the earlier base. Rebuild both services and train a
 fresh bundle in the updated backend image; do not reuse an untrusted or
 historical pickle. Other native-package findings remain under review.
+
+## Security refresh in v0.2.1
+
+The current immutable base retains the zlib fixes and updates glibc, OpenSSL,
+libzstd and shadow-utils. See the [19 December assessment](../SECURITY.md#container-security-refresh--19-december-2026)
+for installed versions, remaining advisories and support limitations. Rebuild
+both services and train a fresh bundle with the current backend image.
